@@ -1,0 +1,125 @@
+/* ============================================================
+   AQUAPRO - Inventory Management (admin/inventory.html)
+   ============================================================ */
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.warning-banner {
+    background: var(--warning-bg);
+    border: 1px solid #fcd34d;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #92400e;
+    margin-bottom: 24px;
+}
+
+.warning-banner i { color: var(--warning); font-size: 18px; }
+.warning-banner a {
+    color: #92400e;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.warning-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #92400e;
+    opacity: 0.7;
+}
+
+.warning-close:hover { opacity: 1; }
+
+.table-toolbar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.table-toolbar .search-bar {
+    flex: 1;
+    min-width: 200px;
+    max-width: 350px;
+}
+
+.filter-select {
+    padding: 10px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--gray-700);
+    background: var(--white);
+    cursor: pointer;
+    min-width: 160px;
+    font-family: inherit;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.inventory-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* INVENTORY STATUS BADGES */
+.status-badge.status-in-stock {
+    background: var(--success-bg);
+    color: #065f46;
+}
+
+.status-badge.status-with-customer {
+    background: var(--info-bg);
+    color: #1e40af;
+}
+
+.status-badge.status-with-driver {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.status-badge.status-damaged {
+    background: var(--danger-bg);
+    color: #991b1b;
+}
+
+.status-badge.status-lost {
+    background: var(--gray-200);
+    color: var(--gray-700);
+}
+
+.data-table code {
+    background: var(--gray-100);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--gray-700);
+    font-family: 'Courier New', monospace;
+}
+
+@media (max-width: 768px) {
+    .header-actions {
+        margin-left: 0;
+        width: 100%;
+        flex-direction: column;
+    }
+    .header-actions .btn { width: 100%; justify-content: center; }
+    .table-toolbar { flex-direction: column; }
+    .table-toolbar .search-bar { max-width: 100%; }
+    .filter-select { width: 100%; }
+}

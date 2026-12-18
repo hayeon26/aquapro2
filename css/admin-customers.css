@@ -1,0 +1,32 @@
+/* ============================================================
+   AQUAPRO - Admin Customers (admin/admin-customers.html)
+   ============================================================ */
+
+.filters-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters-bar .search-bar { flex: 1; min-width: 200px; }
+
+.filters-bar .filter-select {
+    padding: 10px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--gray-700);
+    background: var(--white);
+    font-family: inherit;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.action-btns { display: flex; gap: 4px; }

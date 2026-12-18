@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Orders</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar admin-sidebar"><div class="sidebar-header"><i class="fas fa-tint"></i><span>AquaPro Admin</span></div><nav class="sidebar-nav"><ul>
+            <li><a href="admin.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li><li class="active"><a href="admin-orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="admin-customers.html"><i class="fas fa-users"></i> Customers</a></li><li><a href="admin-drivers.html"><i class="fas fa-truck"></i> Drivers</a></li>
+            <li><a href="delivery-management.html"><i class="fas fa-route"></i> Deliveries</a></li><li><a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+            <li><a href="admin-reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li><li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul></nav><div class="sidebar-footer"><button class="btn btn-outline" onclick="AquaAPI.handleLogout()">Log out</button></div></aside>
+        <main class="main-content">
+            <header class="dashboard-header"><div><h1>Orders</h1><p>Review orders, update status, and prepare deliveries.</p></div><div class="header-actions"><button class="btn btn-primary" type="button" onclick="openNewOrderModal()"><i class="fas fa-plus"></i> New order</button></div></header>
+            <section class="card"><div class="card-body">
+                <div class="table-toolbar"><div class="search-bar"><i class="fas fa-search"></i><input type="search" placeholder="Search customer or order"></div>
+                    <select class="filter-select" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option></select>
+                    <select class="filter-select" aria-label="Filter by date"><option value="">Any date</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option></select>
+                </div>
+                <div class="table-responsive"><table class="data-table"><thead><tr><th><input id="select-all" type="checkbox" aria-label="Select all orders"></th><th>Order</th><th>Customer</th><th>Phone</th><th>Barangay</th><th>Items</th><th>Total</th><th>Placed</th><th>Status</th><th>Actions</th></tr></thead><tbody><tr><td colspan="10">Loading orders…</td></tr></tbody></table></div>
+            </div></section>
+        </main>
+    </div>
+    <div class="modal-overlay" id="new-order-modal" role="dialog" aria-modal="true" aria-labelledby="new-order-title">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="new-order-title">Create an order</h2><button class="modal-close" type="button" onclick="closeNewOrderModal()" aria-label="Close">&times;</button></div>
+            <form id="new-order-form">
+                <div class="form-group"><label for="new-order-customer">Customer</label><select id="new-order-customer" required><option value="">Choose a customer</option></select></div>
+                <div class="form-group"><label>Products and quantities</label><div id="new-order-items">Loading products…</div></div>
+                <div class="form-group"><label for="new-order-date">Delivery date</label><input id="new-order-date" type="date" required></div>
+                <div class="form-group"><label for="new-order-slot">Time slot</label><select id="new-order-slot"><option>Morning (8:00 AM - 12:00 PM)</option><option>Afternoon (12:00 PM - 5:00 PM)</option></select></div>
+                <div class="form-group"><label for="new-order-notes">Delivery notes</label><textarea id="new-order-notes" maxlength="500"></textarea></div>
+                <div class="form-actions"><button class="btn btn-outline" type="button" onclick="closeNewOrderModal()">Cancel</button><button class="btn btn-primary" type="submit">Create order</button></div>
+            </form>
+        </div>
+    </div>
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span class="toast-message"></span></div>
+    <script src="../js/api.js"></script><script src="../js/admin/admin-orders.js"></script>
+</body>
+</html>

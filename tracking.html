@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Track Delivery</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/tracking.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><i class="fas fa-water"></i><span>AquaPro</span></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html"><i class="fas fa-th-large"></i><span>Dashboard</span></a></li>
+                    <li><a href="subscription.html"><i class="fas fa-sliders-h"></i><span>Order Preferences</span></a></li>
+                    <li class="active"><a href="tracking.html"><i class="fas fa-truck"></i><span>Track Delivery</span></a></li>
+                    <li><a href="order-history.html"><i class="fas fa-history"></i><span>Order History</span></a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i><span>My Profile</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Track Your Delivery</h1>
+                    <p>Real-time order status</p>
+                </div>
+            </header>
+
+            <div class="tracking-container">
+                <div class="card progress-card">
+                    <div class="progress-tracker-large">
+                        <div class="progress-step completed">
+                            <div class="step-circle"><i class="fas fa-check"></i></div>
+                            <div class="step-info">
+                                <strong>Order Placed</strong>
+                                <span>Your order has been received</span>
+                            </div>
+                            <div class="step-time">Pending</div>
+                        </div>
+                        <div class="progress-connector completed"></div>
+
+                        <div class="progress-step">
+                            <div class="step-circle"><i class="fas fa-check"></i></div>
+                            <div class="step-info">
+                                <strong>Confirmed</strong>
+                                <span>Order confirmed by station</span>
+                            </div>
+                            <div class="step-time">Pending</div>
+                        </div>
+                        <div class="progress-connector"></div>
+
+                        <div class="progress-step">
+                            <div class="step-circle"><i class="fas fa-truck"></i></div>
+                            <div class="step-info">
+                                <strong>Out for Delivery</strong>
+                                <span>Driver is on the way</span>
+                            </div>
+                            <div class="step-time">Pending</div>
+                        </div>
+                        <div class="progress-connector"></div>
+
+                        <div class="progress-step">
+                            <div class="step-circle"><i class="fas fa-box"></i></div>
+                            <div class="step-info">
+                                <strong>Delivered</strong>
+                                <span>Water successfully delivered</span>
+                            </div>
+                            <div class="step-time">Pending</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="delivery-details-grid">
+                    <div class="card map-card">
+                        <div class="map-placeholder">
+                            <div class="map-content">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <p>Your Location: Brgy. Acacia, Catarman</p>
+                                <p class="map-note">Driver is on the way</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card delivery-info-card">
+                        <div class="card-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Delivery Information</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Driver</span>
+                                <span class="info-value">Not assigned yet</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Estimated Arrival</span>
+                                <span class="info-value highlight">Calculating...</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Delivery Address</span>
+                                <span class="info-value">—</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Payment Method</span>
+                                <span class="info-value">Cash on Delivery</span>
+                            </div>
+                            <button class="btn btn-primary btn-full" id="contact-station">
+                                <i class="fas fa-phone"></i> Contact Station
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card order-details-card">
+                    <div class="card-header">
+                        <i class="fas fa-receipt"></i>
+                        <h3>Order Details</h3>
+                    </div>
+                    <div class="card-body">
+                        <table class="order-table">
+                            <thead>
+                                <tr><th>Item</th><th>Quantity</th><th>Price</th><th>Subtotal</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="4" style="text-align:center;">Loading...</td></tr>
+                            </tbody>
+                            <tfoot></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>

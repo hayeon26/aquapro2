@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Delivery Management</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/delivery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body><div class="admin-layout">
+    <aside class="sidebar admin-sidebar"><div class="sidebar-header"><i class="fas fa-tint"></i><span>AquaPro Admin</span></div><nav class="sidebar-nav"><ul>
+        <li><a href="admin.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li><li><a href="admin-orders.html"><i class="fas fa-receipt"></i> Orders</a></li><li><a href="admin-customers.html"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="admin-drivers.html"><i class="fas fa-truck"></i> Drivers</a></li><li class="active"><a href="delivery-management.html"><i class="fas fa-route"></i> Deliveries</a></li><li><a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+        <li><a href="admin-reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li><li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul></nav><div class="sidebar-footer"><button class="btn btn-outline" onclick="AquaAPI.handleLogout()">Log out</button></div></aside>
+    <main class="main-content"><header class="dashboard-header"><div><h1>Delivery Management</h1><p>Assign pending orders and monitor active routes.</p></div></header>
+        <section class="card pending-deliveries"><div class="card-header"><h2><i class="fas fa-inbox"></i> Orders to Assign</h2></div><div class="card-body">Loading pending deliveries…</div></section>
+        <section class="card assigned-deliveries"><div class="card-header"><h2><i class="fas fa-route"></i> Active Deliveries</h2></div><div class="card-body">Loading active deliveries…</div></section>
+        <section class="card drivers-panel"><div class="card-header"><h2><i class="fas fa-users"></i> Driver Availability</h2></div><div class="card-body">Loading drivers…</div></section>
+    </main>
+</div><div class="toast" id="toast"><i class="fas fa-check-circle"></i><span class="toast-message"></span></div><script src="../js/api.js"></script><script src="../js/admin/delivery.js"></script></body></html>

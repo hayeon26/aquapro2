@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Reports</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/admin-reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body><div class="admin-layout">
+    <aside class="sidebar admin-sidebar"><div class="sidebar-header"><i class="fas fa-tint"></i><span>AquaPro Admin</span></div><nav class="sidebar-nav"><ul>
+        <li><a href="admin.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li><li><a href="admin-orders.html"><i class="fas fa-receipt"></i> Orders</a></li><li><a href="admin-customers.html"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="admin-drivers.html"><i class="fas fa-truck"></i> Drivers</a></li><li><a href="delivery-management.html"><i class="fas fa-route"></i> Deliveries</a></li><li><a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+        <li class="active"><a href="admin-reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li><li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul></nav><div class="sidebar-footer"><button class="btn btn-outline" onclick="AquaAPI.handleLogout()">Log out</button></div></aside>
+    <main class="main-content"><header class="dashboard-header"><div><h1>Reports &amp; Analytics</h1><p>Sales, customer activity, and delivery performance.</p></div><div class="header-actions"><select class="filter-select" aria-label="Report period"><option>Last 7 Days</option><option>Last 30 Days</option><option>This Month</option></select><button class="btn btn-primary" type="button"><i class="fas fa-file-export"></i> Generate report</button></div></header>
+        <section class="stats-grid"><article class="stat-card"><i class="fas fa-receipt"></i><div><span class="stat-value">0</span><span class="stat-label">Orders</span></div></article><article class="stat-card"><i class="fas fa-peso-sign"></i><div><span class="stat-value">₱0.00</span><span class="stat-label">Revenue</span></div></article><article class="stat-card"><i class="fas fa-users"></i><div><span class="stat-value">0</span><span class="stat-label">Active Customers</span></div></article><article class="stat-card"><i class="fas fa-truck"></i><div><span class="stat-value">0%</span><span class="stat-label">Delivery Rate</span></div></article></section>
+        <section class="card"><div class="card-header"><h2>Daily Sales</h2></div><div class="card-body"><div class="bar-chart" aria-label="Daily sales chart"></div></div></section>
+        <div class="reports-grid"><section class="card"><div class="card-header"><h2>Top Products</h2></div><div class="card-body"><table class="data-table"><thead><tr><th>Product</th><th>Units sold</th><th>Revenue</th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
+            <section class="card"><div class="card-header"><h2>Customer Growth</h2></div><div class="card-body"><div class="bar-chart" aria-label="Customer growth chart"></div></div></section></div>
+        <section class="card"><div class="card-header"><h2>Driver Performance</h2></div><div class="card-body"><table class="data-table"><thead><tr><th>Driver</th><th>Deliveries</th><th>Completion</th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div></section>
+    </main>
+</div><div class="toast" id="toast"><i class="fas fa-check-circle"></i><span class="toast-message"></span></div><script src="../js/api.js"></script><script src="../js/admin/admin-reports.js"></script></body></html>

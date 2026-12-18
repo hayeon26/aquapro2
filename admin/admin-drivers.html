@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Drivers</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/admin-drivers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body><div class="admin-layout">
+    <aside class="sidebar admin-sidebar"><div class="sidebar-header"><i class="fas fa-tint"></i><span>AquaPro Admin</span></div><nav class="sidebar-nav"><ul>
+        <li><a href="admin.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li><li><a href="admin-orders.html"><i class="fas fa-receipt"></i> Orders</a></li><li><a href="admin-customers.html"><i class="fas fa-users"></i> Customers</a></li>
+        <li class="active"><a href="admin-drivers.html"><i class="fas fa-truck"></i> Drivers</a></li><li><a href="delivery-management.html"><i class="fas fa-route"></i> Deliveries</a></li><li><a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+        <li><a href="admin-reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li><li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul></nav><div class="sidebar-footer"><button class="btn btn-outline" onclick="AquaAPI.handleLogout()">Log out</button></div></aside>
+    <main class="main-content"><header class="dashboard-header"><div><h1>Drivers</h1><p>Availability and delivery performance.</p></div><div class="header-actions"><a class="btn btn-primary" href="delivery-management.html"><i class="fas fa-route"></i> Manage deliveries</a></div></header>
+        <section class="drivers-grid" aria-label="Driver profiles"><div class="card"><div class="card-body">Loading drivers…</div></div></section>
+    </main>
+</div><div class="toast" id="toast"><i class="fas fa-check-circle"></i><span class="toast-message"></span></div><script src="../js/api.js"></script><script src="../js/admin/admin-drivers.js"></script></body></html>

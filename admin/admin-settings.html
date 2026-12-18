@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPro - Settings</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/dashboard.css"><link rel="stylesheet" href="../css/admin.css"><link rel="stylesheet" href="../css/admin-settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body><div class="admin-layout">
+    <aside class="sidebar admin-sidebar"><div class="sidebar-header"><i class="fas fa-tint"></i><span>AquaPro Admin</span></div><nav class="sidebar-nav"><ul>
+        <li><a href="admin.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li><li><a href="admin-orders.html"><i class="fas fa-receipt"></i> Orders</a></li><li><a href="admin-customers.html"><i class="fas fa-users"></i> Customers</a></li>
+        <li><a href="admin-drivers.html"><i class="fas fa-truck"></i> Drivers</a></li><li><a href="delivery-management.html"><i class="fas fa-route"></i> Deliveries</a></li><li><a href="inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+        <li><a href="admin-reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li><li class="active"><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul></nav><div class="sidebar-footer"><button class="btn btn-outline" onclick="AquaAPI.handleLogout()">Log out</button></div></aside>
+    <main class="main-content"><header class="dashboard-header"><div><h1>Station Settings</h1><p>Manage station details and order defaults.</p></div></header>
+        <div class="settings-container">
+            <section class="card"><div class="card-header"><h3>Station information</h3></div><div class="card-body"><div class="form-group"><label for="station_name">Station name</label><input class="form-control" id="station_name" name="station_name" value="AquaPro Water Refilling Station"></div><div class="form-group"><label for="station_address">Address</label><input class="form-control" id="station_address" name="station_address" value="Poblacion, Catarman, Northern Samar"></div><div class="form-group"><label for="station_phone">Phone</label><input class="form-control" id="station_phone" name="station_phone" value="055-251-0000"></div><button class="btn btn-primary" type="button">Save station</button></div></section>
+            <section class="card"><div class="card-header"><h3>Order defaults</h3></div><div class="card-body"><div class="form-group"><label for="delivery_fee">Delivery fee (₱)</label><input class="form-control" id="delivery_fee" name="delivery_fee" type="number" min="0" step="0.01" value="20"></div><div class="form-group"><label for="low_stock_threshold">Low-stock threshold</label><input class="form-control" id="low_stock_threshold" name="low_stock_threshold" type="number" min="0" step="1" value="10"></div><button class="btn btn-primary" type="button">Save defaults</button></div></section>
+        </div>
+    </main>
+</div><div class="toast" id="toast"><i class="fas fa-check-circle"></i><span class="toast-message"></span></div><script src="../js/api.js"></script><script src="../js/admin/admin-settings.js"></script></body></html>
